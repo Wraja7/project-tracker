@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+Project Tracker UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🚀 Setup
 
-Currently, two official plugins are available:
+npm install
+npm run dev
+🧠 State Management
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I used Zustand for global state management because it is lightweight, simple, and avoids boilerplate compared to Redux. It ensures all views (Kanban, List, Timeline) share the same state instantly without re-fetching.
 
-## React Compiler
+⚡ Virtual Scrolling (Approach)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Due to time constraints, a full virtual scrolling implementation was not completed. The intended approach is to render only visible rows using scroll position, calculating start and end indexes, and adding buffer rows to avoid flickering.
 
-## Expanding the ESLint configuration
+🎯 Drag and Drop
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Custom drag-and-drop was implemented using native browser drag events. Task ID is transferred using dataTransfer, and drop updates the task status in global state.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+💡 Hardest Problem
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Handling drag-and-drop without libraries while maintaining correct state updates across views was the most challenging part. Managing consistent UI updates across all views required careful state design.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+🔧 Future Improvements
+Full virtual scrolling implementation
+Drag placeholder with smooth animation
+Real-time collaboration indicators
+URL-based filters
